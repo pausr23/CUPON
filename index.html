@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cupón 🎁</title>
+
+<style>
+:root {
+  --primary: #ff6f91;
+  --secondary: #a6c1ee;
+  --bg: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 420px;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  width: 100%;
+  background: #fff;
+  border-radius: 24px;
+  padding: 28px 22px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  animation: float 3s ease-in-out infinite;
+}
+
+.card h1 {
+  font-size: clamp(20px, 5vw, 26px);
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 18px;
+}
+
+.gift {
+  font-size: clamp(48px, 12vw, 64px);
+  cursor: pointer;
+  animation: shake 1.5s infinite;
+  transition: transform 0.2s;
+}
+
+.gift:active {
+  transform: scale(0.9);
+}
+
+.coupon {
+  display: none;
+  width: 100%;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  animation: show 0.5s ease;
+  position: relative;
+  text-align: center;
+}
+
+.coupon::before,
+.coupon::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: var(--secondary);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.coupon::before { left: -11px; }
+.coupon::after { right: -11px; }
+
+.coupon-header {
+  background: var(--primary);
+  color: white;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.coupon-body {
+  padding: 22px 18px;
+  text-align: center;
+}
+
+.coupon-body h2 {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #666;
+  text-align: center;
+}
+
+.coupon-body h1 {
+  font-size: clamp(22px, 6vw, 30px);
+  margin: 6px 0;
+  color: var(--primary);
+  text-align: center;
+}
+
+.coupon-body p {
+  font-size: 13px;
+  color: #555;
+  margin: 4px 0;
+  text-align: center;
+}
+
+.coupon-body p strong {
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.highlight {
+  margin: 14px 0;
+  font-weight: 600;
+  color: var(--primary);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.dashed {
+  border-top: 1.8px dashed #ccc;
+  margin: 16px 0;
+}
+
+.coupon-footer {
+  background: #f5f5f5;
+  padding: 10px;
+  font-size: 11px;
+  color: #777;
+  text-align: center;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes shake {
+  0%,100% { transform: rotate(0); }
+  25% { transform: rotate(4deg); }
+  50% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
+}
+
+.confetti {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  top: -10px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+@media (min-width: 600px) {
+  .wrapper {
+    max-width: 460px;
+  }
+
+  .coupon-body {
+    padding: 26px 22px;
+  }
+}
+
+@media (min-width: 900px) {
+  body {
+    padding: 40px;
+  }
+
+  .wrapper {
+    max-width: 500px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!-- INICIO -->
+  <div class="card" id="inicio">
+    <h1>🎂 ¡Feliz Cumpleaños!</h1>
+    <p>Toca el regalo para descubrir tu sorpresa 💖</p>
+    <div class="gift" onclick="abrir()">🎁</div>
+  </div>
+
+  <!-- CUPÓN -->
+  <div class="coupon" id="cupon">
+    <div class="coupon-header">
+      🎟️ CUPÓN ESPECIAL
+    </div>
+
+    <div class="coupon-body">
+      <h2>VÁLIDO POR</h2>
+
+      <h1>📚 UN LIBRO</h1>
+      <p>(EL QUE QUIERAS)</p>
+
+      <div class="dashed"></div>
+
+      <div class="highlight">
+        💖 FELIZ CUMPLEAÑOS, <br>
+        TE EXTRAÑO MUCHO 💖
+      </div>
+
+      <div class="dashed"></div>
+
+      <p>
+        <strong>DE:</strong> PAULINA <br>
+        <strong>PARA:</strong> ANGELIS
+      </p>
+    </div>
+
+    <div class="coupon-footer">
+      Hecho con cariño 💌
+    </div>
+  </div>
+
+</div>
+
+<script>
+function abrir() {
+  document.getElementById("inicio").style.display = "none";
+  document.getElementById("cupon").style.display = "block";
+  confetti();
+}
+
+function confetti() {
+  for (let i = 0; i < 70; i++) {
+    const el = document.createElement("div");
+    el.classList.add("confetti");
+
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.background =
+      ["#ff6f91","#ffd166","#06d6a0","#118ab2","#ef476f"][Math.floor(Math.random()*5)];
+
+    el.style.animationDuration = (Math.random() * 2 + 2) + "s";
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 4000);
+  }
+}
+</script>
+
+</body>
+</html>
